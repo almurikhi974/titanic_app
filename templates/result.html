@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c1445 0%, #1a3a6b 50%, #0c1445 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #1a3a6b;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        .result-card {
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .survived {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 2px solid #28a745;
+        }
+        .not-survived {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border: 2px solid #dc3545;
+        }
+        .result-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .result-text {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .survived .result-text { color: #155724; }
+        .not-survived .result-text { color: #721c24; }
+        .probability {
+            font-size: 1.1em;
+            color: #555;
+        }
+        .probability strong {
+            font-size: 1.3em;
+        }
+        .details {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+        .details h3 {
+            color: #1a3a6b;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .detail-item {
+            background: #f8f9fa;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.9em;
+        }
+        .detail-item .label {
+            color: #888;
+            font-size: 0.8em;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .detail-item .value {
+            color: #333;
+            font-weight: 600;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #1a3a6b, #2d5aa0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        .back-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(26, 58, 107, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        <div class="result-card {{ 'survived' if result.survived else 'not-survived' }}">
+            <div class="result-icon">
+                {% if result.survived %}
+                    &#9876;
+                {% else %}
+                    &#9760;
+                {% endif %}
+            </div>
+            <div class="result-text">
+                {% if result.survived %}
+                    Likely Survived!
+                {% else %}
+                    Likely Did Not Survive
+                {% endif %}
+            </div>
+            <div class="probability">
+                Survival probability: <strong>{{ result.probability }}%</strong>
+            </div>
+        </div>
+
+        <div class="details">
+            <h3>Passenger Details</h3>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span class="label">Class</span>
+                    <span class="value">{{ result.input.pclass }}{{ 'st' if result.input.pclass == 1 else ('nd' if result.input.pclass == 2 else 'rd') }} Class</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Sex</span>
+                    <span class="value">{{ result.input.sex }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Age</span>
+                    <span class="value">{{ result.input.age }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Fare</span>
+                    <span class="value">{{ result.input.fare }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Siblings/Spouses</span>
+                    <span class="value">{{ result.input.sibsp }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Parents/Children</span>
+                    <span class="value">{{ result.input.parch }}</span>
+                </div>
+                <div class="detail-item" style="grid-column: 1 / -1;">
+                    <span class="label">Embarked</span>
+                    <span class="value">{{ result.input.embarked }}</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="back-btn">Make Another Prediction</a>
+    </div>
+</body>
+</html>

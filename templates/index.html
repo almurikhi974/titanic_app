@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Predictor</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c1445 0%, #1a3a6b 50%, #0c1445 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 520px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #1a3a6b;
+            margin-bottom: 8px;
+            font-size: 1.8em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        label .hint {
+            font-weight: 400;
+            color: #888;
+            font-size: 0.85em;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a3a6b;
+        }
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+        .row .form-group { flex: 1; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1a3a6b, #2d5aa0);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(26, 58, 107, 0.4);
+        }
+        button:active { transform: translateY(0); }
+        .error {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #fcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Titanic Survival Predictor</h1>
+        <p class="subtitle">Enter passenger details to predict survival</p>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/predict">
+            <div class="row">
+                <div class="form-group">
+                    <label>Passenger Class</label>
+                    <select name="pclass" required>
+                        <option value="1">1st Class</option>
+                        <option value="2">2nd Class</option>
+                        <option value="3" selected>3rd Class</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sex</label>
+                    <select name="sex" required>
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" min="0" max="100" step="0.5" value="29" required>
+                </div>
+                <div class="form-group">
+                    <label>Fare <span class="hint">(in pounds)</span></label>
+                    <input type="number" name="fare" min="0" max="600" step="0.01" value="14.45" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Siblings/Spouses <span class="hint">aboard</span></label>
+                    <input type="number" name="sibsp" min="0" max="10" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Parents/Children <span class="hint">aboard</span></label>
+                    <input type="number" name="parch" min="0" max="10" value="0" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Port of Embarkation</label>
+                <select name="embarked" required>
+                    <option value="0" selected>Southampton</option>
+                    <option value="1">Cherbourg</option>
+                    <option value="2">Queenstown</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict Survival</button>
+        </form>
+    </div>
+</body>
+</html>
